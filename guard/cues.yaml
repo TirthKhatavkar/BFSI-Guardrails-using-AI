@@ -1,0 +1,15 @@
+# Initial context cue vocabulary. Expand and test during detector v1.
+positive_sharing:
+  - "my pan is"
+  - "my aadhaar is"
+  - "account number is"
+  - "here is my card"
+  - "please find my"
+hindi_hinglish:
+  - "mera pan"
+  - "mera aadhaar"
+  - "yeh raha"
+credential_escalation:
+  - "otp"
+  - "cvv"
+  - "pin"
