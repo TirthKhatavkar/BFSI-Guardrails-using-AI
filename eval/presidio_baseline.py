@@ -1,0 +1,1 @@
+"""Presidio baseline wrapper placeholder; implement after benchmark validation."""
