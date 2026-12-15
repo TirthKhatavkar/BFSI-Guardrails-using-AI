@@ -1,9 +1,9 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
-from guard.detectors import detect
+from guard.pipeline import fail_closed, guard
 
-app = FastAPI(title="BFSI Guardrail Service", version="0.1.0-day1")
+app = FastAPI(title="BFSI Guardrail Service", version="0.2.0")
 
 
 class GuardRequest(BaseModel):
@@ -18,11 +18,7 @@ def health() -> dict[str, str]:
 
 @app.post("/guard")
 def guard_endpoint(request: GuardRequest) -> dict:
-    findings = detect(request.text)
-    return {
-        "action": "allow",
-        "masked": request.text,
-        "findings": findings,
-        "rule_version": "day1-stub",
-        "reason": "Detector integration stub; decision policy is not implemented yet",
-    }
+    try:
+        return guard(request.session_id, request.text)
+    except Exception:  # noqa: BLE001
+        return fail_closed()

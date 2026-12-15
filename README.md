@@ -27,3 +27,11 @@ Use feature branches and pull requests. Do not push directly to `main`. Require 
 
 ## Scope boundary
 The guardrail decision remains deterministic. Any downstream LLM is optional and must receive masked text only; it must not decide whether content is sensitive.
+
+## Demo UI (Streamlit)
+```powershell
+python -m pip install -r requirements-ui.txt
+uvicorn api.main:app --reload          # terminal 1
+streamlit run ui/app.py                # terminal 2
+```
+Decisions are logged to `logs/decisions.jsonl` (override with `GUARD_LOG`). Logs never contain message text or raw identifiers; session ids are HMAC-hashed (`GUARD_LOG_KEY`).
